@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : Character
 {
     private float horizontal;
     private float speed = 8f;
@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private TrailRenderer tr;
 
 
-    private void Awake()
+    private void Start()
     {
         if (Instance == null)
         {
@@ -125,4 +125,9 @@ public class PlayerController : MonoBehaviour
         canDash = true;
     }
 
+
+    protected override void Die()
+    {
+        Debug.Log("Sa muerto");
+    }
 } ///////////////
